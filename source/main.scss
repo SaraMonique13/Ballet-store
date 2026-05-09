@@ -1,0 +1,132 @@
+@use 'config/variaveis';
+@use 'config/reset';
+@use 'sass:color';
+
+@mixin fonte(){
+    color: variaveis.$corFonte
+}
+@mixin alinhamento(){
+    text-align: center;
+    margin-top: 5px;
+}
+
+body {
+    background-color: variaveis.$corFundo;
+}
+
+li {
+    list-style: none;
+}
+
+.container {
+    max-width: 1024px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: variaveis.$corHeader;
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+    }
+
+    h1 {
+        @include fonte();
+        font-family: variaveis.$fonteTitulo;
+        font-size: 3em;
+    }
+
+    img {
+        max-width: 100px;
+    }
+}
+
+.menu {
+    display: flex;
+
+    li {
+        font-weight: bold;
+        margin-left: 24px;
+
+        a {
+            @include fonte();
+            text-decoration: none;
+        }
+    }
+}
+
+section {
+    padding: 56px 0;
+
+    h2, h4{
+        @include fonte()
+    }
+}
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 32.66%);
+    column-gap: 20%;
+    row-gap: 4%;
+    width: 100%;
+}
+
+.product-item {
+    img {
+        max-width: 250px;
+        border-radius: 16px;
+        display: block;
+        margin: auto;
+}
+    h4, p{
+        @include alinhamento();
+    }
+}
+
+.product-button {
+    display: block;
+    background-color: variaveis.$corBotoes;
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 8px;
+    margin-top: 8px;
+    text-decoration: none;
+    transition: 0.3s ease;
+
+    &:hover {
+        background-color: color.scale(
+            variaveis.$corBotoes,
+            $lightness: -10%
+        );
+    }
+}
+
+@media screen and (max-width: variaveis.$tablet) {
+    .container {
+        max-width: 80%;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 48.5%);
+        column-gap: 3%;
+    }
+}
+
+@media screen and (max-width: variaveis.$mobile) {
+    .products {
+        display: block;
+    }
+
+    .product-item {
+        margin-bottom: 32px;
+    }
+}
